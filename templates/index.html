@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather vs Currency Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f9; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        .stat-box { background-color: #e8f4fc; border-left: 5px solid #2196F3; padding: 15px; margin: 20px 0; }
+        .chart-container { text-align: center; margin-bottom: 40px; }
+        img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>USD vs Weather Dashboard</h1>
+    <p style="text-align: center;">Data Source: Open-Meteo & AwesomeAPI (Last 30 Days)</p>
+
+    <div class="stat-box">
+        <h3>Statistical Insight</h3>
+        <p>The correlation between <strong>USD Buy Price</strong> and <strong>Average Temperature</strong> is: 
+            <strong style="font-size: 1.2em;">{{ correlation }}</strong>
+        </p>
+        <small>(1.0 = Perfect Positive, -1.0 = Perfect Negative, 0 = No Correlation)</small>
+    </div>
+
+    <div class="chart-container">
+        <h2>Trend Comparison</h2>
+        {% if plot_line %}
+            <img src="data:image/png;base64,{{ plot_line }}" alt="Line Chart">
+        {% else %}
+            <p>Error loading chart.</p>
+        {% endif %}
+    </div>
+
+    <div class="chart-container">
+        <h2>Correlation Heatmap</h2>
+        {% if plot_heatmap %}
+            <img src="data:image/png;base64,{{ plot_heatmap }}" alt="Heatmap">
+        {% else %}
+            <p>Error loading chart.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
