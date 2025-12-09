@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from flask import Flask, render_template
 
 # Standard Flask setup
-app = Flask(__name__)
+appNokia = Flask(__name__)
 
 # PREVENT GUI ERRORS: specific backend for web servers
 matplotlib.use('Agg')
@@ -147,7 +147,7 @@ def get_data_and_plots():
 
     return plot_url_line, plot_url_heatmap, round(corr_value, 4)
 
-@app.route('/')
+@appNokia.route('/')
 def index():
     line_plot, heatmap_plot, corr_val = get_data_and_plots()
     
@@ -158,5 +158,5 @@ def index():
                            correlation=corr_val)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    appNokia.run(debug=True)
 
